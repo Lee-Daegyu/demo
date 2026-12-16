@@ -823,7 +823,7 @@ body {
 }
 .main-feature .feature-list .tit .ico.is-3d {
   background-image: none;
-  filter: saturate(160%);
+  filter: saturate(150%);
 }
 @media (max-width: 767.98px) {
   .main-feature .feature-list .tit .ico {
