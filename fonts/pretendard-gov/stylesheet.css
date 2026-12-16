@@ -1,0 +1,64 @@
+@charset "utf-8";
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 900;
+	font-display: swap;
+	src: local('Pretendard GOV Black'), url('/pcms/common/fonts/pretendard/PretendardGOV-Black.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 800;
+	font-display: swap;
+	src: local('Pretendard GOV ExtraBold'), url('/pcms/common/fonts/pretendard/PretendardGOV-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 700;
+	font-display: swap;
+	src: local('Pretendard GOV Bold'), url('/pcms/common/fonts/pretendard/PretendardGOV-Bold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 600;
+	font-display: swap;
+	src: local('Pretendard GOV SemiBold'), url('/pcms/common/fonts/pretendard/PretendardGOV-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 500;
+	font-display: swap;
+	src: local('Pretendard GOV Medium'), url('/pcms/common/fonts/pretendard/PretendardGOV-Medium.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 400;
+	font-display: swap;
+	src: local('Pretendard GOV Regular'), url('/pcms/common/fonts/pretendard/PretendardGOV-Regular.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 300;
+	font-display: swap;
+	src: local('Pretendard GOV Light'), url('/pcms/common/fonts/pretendard/PretendardGOV-Light.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 200;
+	font-display: swap;
+	src: local('Pretendard GOV ExtraLight'), url('/pcms/common/fonts/pretendard/PretendardGOV-ExtraLight.woff2') format('woff2'),;
+}
+
+@font-face {
+	font-family: 'Pretendard GOV';
+	font-weight: 100;
+	font-display: swap;
+	src: local('Pretendard GOV Thin'), url('/pcms/common/fonts/pretendard/PretendardGOV-Thin.woff2') format('woff2');
+}
