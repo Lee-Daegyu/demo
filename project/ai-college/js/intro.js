@@ -115,12 +115,6 @@ async function initFeature() {
 
   let bufferW = 0;
   let bufferH = 0;
-  let iconPx = 0;
-  let letterTarget = null;
-  let letterPixels = null;
-  let letterImage = null;
-  const letterFlip = document.createElement('canvas');
-  const letterFlipCtx = letterFlip.getContext('2d', { alpha: true });
   let visible = intersects(feature);
   let pageOn = document.visibilityState !== 'hidden';
   let raf = 0;
@@ -141,87 +135,40 @@ async function initFeature() {
       w = Math.max(1, Math.round(w * scale));
       h = Math.max(1, Math.round(h * scale));
     }
+    const narrow = window.matchMedia('(max-width: 1023.98px)').matches;
+    lines.uniforms.uAnchor.value = narrow ? 0.7 : 0.58;
+    lines.uniforms.uHeight.value = Math.min(0.56, Math.max(0.20, (863 / 1920) * (cssW / cssH)));
+    lines.uniforms.uWidth.value = WAVE.width * w / cssW;
     if (w === bufferW && h === bufferH) return true;
     bufferW = w;
     bufferH = h;
     renderer.setSize(w, h, false);
     lines.uniforms.uResolution.value.set(w, h);
-    // 원본의 배경 위치와 비율을 기준으로, 세로 화면에서는 선 사이 여백을 확보한다.
-    lines.uniforms.uAnchor.value = window.matchMedia('(max-width: 1023.98px)').matches ? 0.7 : 0.58;
-    lines.uniforms.uHeight.value = Math.min(0.56, Math.max(0.20, (863 / 1920) * w / h));
-    lines.uniforms.uWidth.value = WAVE.width * w / cssW;
     return true;
-  }
-
-  function ensureIcons() {
-    if (!letters.length) return false;
-    const css = letters[0].host.clientWidth;
-    if (!css) return false;
-    const px = Math.max(1, Math.round(css * Math.min(window.devicePixelRatio || 1, 2)));
-    if (px === iconPx) return true;
-    iconPx = px;
-    letters.forEach((entry) => {
-      entry.view.width = px;
-      entry.view.height = px;
-      entry.ctx.imageSmoothingEnabled = true;
-      entry.ctx.imageSmoothingQuality = 'high';
-    });
-    return true;
-  }
-
-  function ensureLetterTarget() {
-    const size = iconPx * 2;
-    if (letterTarget && letterTarget.width === size) return size;
-    if (!letterTarget) {
-      letterTarget = new THREE.WebGLRenderTarget(size, size, {
-        depthBuffer: true,
-        stencilBuffer: false,
-        samples: 4,
-      });
-      letterTarget.texture.colorSpace = THREE.SRGBColorSpace;
-    } else {
-      letterTarget.setSize(size, size);
-    }
-    letterPixels = new Uint8ClampedArray(size * size * 4);
-    letterImage = new ImageData(letterPixels, size, size);
-    letterFlip.width = size;
-    letterFlip.height = size;
-    return size;
   }
 
   function paintLetters() {
-    if (!letters.length || !ensureIcons()) return;
-    const size = ensureLetterTarget();
-    const scale = iconPx / size;
     letters.forEach((entry) => {
-      // 샘플이 있는 타깃은 그리는 버퍼와 읽는 버퍼가 다르다.
-      // 글자마다 다시 묶지 않으면 다음 글자가 첫 글자를 읽는다.
-      renderer.setRenderTarget(letterTarget);
-      renderer.setScissorTest(false);
-      renderer.setViewport(0, 0, size, size);
-      renderer.render(entry.scene, entry.camera);
-      renderer.readRenderTargetPixels(letterTarget, 0, 0, size, size, letterPixels);
-      renderer.setRenderTarget(null);
-      letterFlipCtx.putImageData(letterImage, 0, 0);
-      entry.ctx.setTransform(1, 0, 0, 1, 0, 0);
-      entry.ctx.clearRect(0, 0, iconPx, iconPx);
-      entry.ctx.imageSmoothingEnabled = true;
-      entry.ctx.imageSmoothingQuality = 'high';
-      entry.ctx.setTransform(scale, 0, 0, -scale, 0, iconPx);
-      entry.ctx.drawImage(letterFlip, 0, 0);
-      entry.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      const css = entry.host.clientWidth;
+      if (!css) return;
+      const px = Math.max(1, Math.round(css * Math.min(window.devicePixelRatio || 1, 2)));
+      if (entry.px !== px) {
+        entry.px = px;
+        entry.renderer.setSize(px, px, false);
+      }
+      entry.renderer.render(entry.scene, entry.camera);
       entry.host.classList.add('is-3d');
     });
   }
 
   function paint() {
     if (!ensureBuffer()) return;
-    paintLetters();
     renderer.setRenderTarget(null);
     renderer.setScissorTest(false);
     renderer.setViewport(0, 0, bufferW, bufferH);
     renderer.render(lines.scene, lines.camera);
     bg.classList.add('is-3d');
+    paintLetters();
   }
 
   function stop() {
@@ -269,10 +216,19 @@ async function initFeature() {
 
   function mountLetters(font) {
     hosts.forEach((host, index) => {
-      const view = document.createElement('canvas');
-      view.setAttribute('aria-hidden', 'true');
-      host.appendChild(view);
-
+      const letterRenderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'low-power',
+      });
+      if (!letterRenderer.getContext()) return;
+      letterRenderer.setPixelRatio(1);
+      letterRenderer.setClearColor(0x000000, 0);
+      letterRenderer.outputColorSpace = THREE.SRGBColorSpace;
+      letterRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      letterRenderer.toneMappingExposure = LIGHT.exposure;
+      letterRenderer.domElement.setAttribute('aria-hidden', 'true');
+      host.appendChild(letterRenderer.domElement);
       const letter = host.getAttribute('aria-label');
       const setting = LETTER[letter];
       const geometry = new TextGeometry(letter, {
@@ -307,14 +263,13 @@ async function initFeature() {
 
       letters.push({
         host,
-        view,
-        ctx: view.getContext('2d', { alpha: true }),
+        renderer: letterRenderer,
         scene,
         camera,
         mesh,
+        px: 0,
       });
     });
-    iconPx = 0;
     kick();
   }
 
@@ -345,7 +300,7 @@ async function initFeature() {
   const resize = new ResizeObserver(() => {
     bufferW = 0;
     bufferH = 0;
-    iconPx = 0;
+    letters.forEach((entry) => { entry.px = 0; });
     if (canRun()) kick();
   });
   resize.observe(bg);
@@ -429,12 +384,14 @@ function createLines(THREE) {
         float v = front ? position.z - 2.0 : position.z;
         float x = position.x * 1.02 - 0.01;
         float y = curve(x, v, front);
-        // 픽셀 좌표에서 법선을 구해 가파른 접힘과 가로 구간의 굵기를 맞춘다.
-        float dy = curve(x + 0.001, v, front) - y;
-        vec2 normal = normalize(vec2(dy, 0.001) * uResolution.yx);
-        vec2 point = vec2(x * 2.0 - 1.0, 1.0 - y * 2.0);
-        point += normal * position.y * uWidth / uResolution;
-        gl_Position = vec4(point, 0.0, 1.0);
+        float y2 = curve(x + 0.001, v, front);
+        vec2 p0 = vec2(x * 2.0 - 1.0, 1.0 - y * 2.0);
+        vec2 p1 = vec2((x + 0.001) * 2.0 - 1.0, 1.0 - y2 * 2.0);
+        vec2 pixelDir = (p1 - p0) * uResolution;
+        float len = length(pixelDir);
+        pixelDir = len > 0.00001 ? pixelDir / len : vec2(1.0, 0.0);
+        p0 += vec2(-pixelDir.y, pixelDir.x) * position.y * uWidth / uResolution;
+        gl_Position = vec4(p0, 0.0, 1.0);
 
         vec3 blue = vec3(0.36, 0.59, 0.95);
         vec3 sky = vec3(0.58, 0.80, 0.94);

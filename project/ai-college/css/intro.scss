@@ -283,7 +283,7 @@ body {
 ////////////////////////////////////////
 .main-feature {
   padding-block: 120px; z-index: 0;
-  background-color: #fff; overflow-x: clip;
+  background-color: #fff; overflow: clip;
   @include mq(1023) { padding-block: 80px; }
   @include mq(767) { padding-block: 56px; }
 

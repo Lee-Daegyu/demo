@@ -721,7 +721,7 @@ body {
   padding-block: 120px;
   z-index: 0;
   background-color: #fff;
-  overflow-x: clip;
+  overflow: clip;
 }
 @media (max-width: 1023.98px) {
   .main-feature {
