@@ -1,2 +1,109 @@
 @charset "utf-8";
 @forward "utils";
+
+////////////////////////////////////////
+////// 애니메이션
+@keyframes fade-up { 
+  0% { opacity: 0; transform: translateY(40px); } 
+  100% { opacity: 1; transform: translateY(0); } 
+}
+@keyframes fade-down { 
+  0% { opacity: 0; transform: translateY(-40px); } 
+  100% { opacity: 1; transform: translateY(0); } 
+}
+@keyframes fade-right { 
+  0% { opacity: 0; transform: translateX(-40px); } 
+  100% { opacity: 1; transform: translateX(0); } 
+}
+@keyframes fade-left { 
+  0% { opacity: 0; transform: translateX(40px); } 
+  100% { opacity: 1; transform: translateX(0); } 
+}
+@keyframes fade-up-right { 
+  0% { opacity: 0; transform: translate(-40px, 40px); } 
+  100% { opacity: 1; transform: translate(0, 0); } 
+}
+@keyframes fade-up-left { 
+  0% { opacity: 0; transform: translate(40px, 40px); } 
+  100% { opacity: 1; transform: translate(0, 0); } 
+}
+@keyframes fade-down-right { 
+  0% { opacity: 0; transform: translate(-40px, -40px); } 
+  100% { opacity: 1; transform: translate(0, 0); } 
+}
+@keyframes fade-down-left { 
+  0% { opacity: 0; transform: translate(40px, -40px); } 
+  100% { opacity: 1; transform: translate(0, 0); } 
+}
+@keyframes fade-in { 
+  0% { opacity: 0; } 
+  100% { opacity : 1; } 
+}
+@keyframes fade-out { 
+  0% { opacity: 1; } 
+  100% { opacity : 0; } 
+}
+@keyframes fade-zoom-in {
+  0% {transform: scale(1.1); opacity: 0;}
+  100% {transform: scale(1); opacity: 1;}
+}
+@keyframes fade-zoom-out {
+  0% {transform: scale(0.8); opacity: 0;}
+  100% {transform: scale(1); opacity: 1;}
+}
+@keyframes blur-zoom-in {
+  0% {transform: scale(1.1); filter: blur(10px);}
+  100% {transform: scale(1); filter: blur(0);}
+}
+@keyframes text-up {
+  0% { opacity: 0; transform: translateY(1em); } 
+  100% { opacity: 1; transform: translateY(0); } 
+}
+@keyframes text-down {
+  0% { opacity: 0; transform: translateY(-1em); } 
+  100% { opacity: 1; transform: translateY(0); } 
+}
+@keyframes flip-up {
+  0% { transform: perspective(2500px) rotateX(-100deg); }
+  100% { transform: perspective(2500px) rotateX(0); }
+}
+@keyframes flip-down {
+  0% { transform: perspective(2500px) rotateX(100deg); }
+  100% { transform: perspective(2500px) rotateX(0); }
+}
+@keyframes flip-right {
+  0% { transform: perspective(2500px) rotateY(100deg); }
+  100% { transform: perspective(2500px) rotateY(0); }
+}
+@keyframes flip-left {
+  0% { transform: perspective(2500px) rotateY(-100deg); }
+  100% { transform: perspective(2500px) rotateY(0); }
+}
+@keyframes clip-down {
+	0% {clip-path: inset(0% 0% 100% 0%);}
+	100% {clip-path: inset(0% 0% 0% 0%);}
+}
+@keyframes clip-up {
+	0% {clip-path: inset(100% 0% 0% 0%);}
+	100% {clip-path: inset(0% 0% 0% 0%);}
+}
+@keyframes clip-right {
+	0% {clip-path: inset(0% 100% 0% 0%);}
+	100% {clip-path: inset(0% 0% 0% 0%);}
+}
+@keyframes clip-left {
+	0% {clip-path: inset(0% 0% 0% 100%);}
+	100% {clip-path: inset(0% 0% 0% 0%);}
+}
+@keyframes clip-ver {
+	0% {clip-path: inset(50% 0% 50% 0%);}
+	100% {clip-path: inset(0% 0% 0% 0%);}
+}
+@keyframes clip-hor {
+	0% {clip-path: inset(0% 50% 0% 50%);}
+	100% {clip-path: inset(0% 0% 0% 0%);}
+}
+@keyframes clip-circle {
+	0% {clip-path: circle(0% at 50% 50%);}
+	100% {clip-path: circle(100% at 50% 50%);}
+}
