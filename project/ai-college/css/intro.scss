@@ -22,6 +22,18 @@ html.lenis {
   --layout-width: 1420px;
   --layout-padding: #{vw-clamp(1439,40,360,16)};
   --sec-padding-block: #{vw-clamp(1439,100,360,64)};
+  --sec-subtit-size: 18px;
+  --sec-title-size: 40px;
+  --sec-desc-size: 22px;
+  @include mq(1439) {
+    --sec-title-size: #{vw-clamp(1439, 40, 768, 32)};
+    --sec-desc-size: #{vw-clamp(1439, 22, 768, 18)}; 
+  }
+  @include mq(767) {
+    --sec-title-size: #{vw-clamp(767, 32, 320, 26)};
+    --sec-desc-size: #{vw-clamp(767, 18, 320, 16)};
+    --sec-subtit-size: 14px;
+  }
 }
 
 body {
@@ -75,42 +87,18 @@ body {
   }
 
   &-subtit {
-    display: block;
-    color: var(--color-point);
-    font-family: var(--font-family-paperlogy);
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    @include mq(767) { font-size: 14px; }
+    display: block; color: var(--color-point); font-family: var(--font-family-paperlogy); font-size: var(--sec-subtit-size); font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase;
   }
 
   &-tit {
-    display: block;
-    margin-top: 12px;
-    color: var(--color-title);
-    font-family: var(--font-family-paperlogy);
-    font-size: 40px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
-    @include mq(1439) { font-size: vw-clamp(1439, 40, 768, 32); }
-    @include mq(767) { font-size: vw-clamp(767, 32, 320, 26); }
-
+    display: block; margin-top: 12px; color: var(--color-title); font-family: var(--font-family-paperlogy); font-size: var(--sec-title-size); font-weight: 800; line-height: 1.2; letter-spacing: 0.02em;
     b { color: var(--color-navy); }
   }
 
   &-desc {
-    max-width: 712px;
-    margin: 20px auto 0;
-    color: var(--color-ink);
-    font-size: 22px;
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: -0.04em;
-    @include mq(1439) { font-size: vw-clamp(1439, 22, 768, 18); }
+    max-width: 712px; margin: 20px auto 0; color: var(--color-ink); font-size: var(--sec-desc-size); font-weight: 500; line-height: 1.45; letter-spacing: -0.04em;
     @include mq(767) {
-      font-size: vw-clamp(767, 18, 320, 16);
+      margin-top: vw-clamp(767,20,360,16);
       br { display: none; }
     }
   }
@@ -183,11 +171,7 @@ body {
   }
 
   .desc {
-    margin-top: 40px;
-    font-family: var(--font-family-titillium);
-    font-size: 30px;
-    font-weight: 600;
-    line-height: 1.5;
+    margin-top: 40px; font-family: var(--font-family-titillium); font-size: 30px; font-weight: 600; line-height: 1.5;
     letter-spacing: -0.03em; animation: fade-in ease-in .9s .25s both;
     @include mq(1439) { margin-top: 28px; font-size: vw-clamp(1439, 30, 768, 22); }
     @include mq(767) { margin-top: 20px; font-size: vw-clamp(767, 22, 320, 16); }
@@ -323,7 +307,7 @@ body {
 
   .sec-content {
     position: relative;
-    padding-top: calc(.8 * var(--sec-padding-block));
+    padding-top: calc(.85 * var(--sec-padding-block));
   }
   .sec-bg {
     position: absolute; overflow: hidden; inset: -8% 0 0; z-index: -5; pointer-events: none;
@@ -339,11 +323,19 @@ body {
       position: absolute; inset: 0; width: 100%; height: 100%;
     }
   }
+  .sec-tit {
+    font-size: calc(var(--sec-title-size) * 1.4);
+  }
+  .sec-desc {
+    font-size: calc(var(--sec-desc-size) * 1.2); max-width: none;
+  }
+  .sec-subtit {
+    letter-spacing: .15em;
+  }
 
   .feature-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
     @include mq(1023) { grid-template-columns: 1fr; gap: 48px; }
 
     .item { min-width: 0; text-align: center; }
@@ -352,10 +344,10 @@ body {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 8px;
 
       .ico {
-        width: 135px; aspect-ratio: 1; background: no-repeat center/contain;
+        width: 100%; max-width: vw-clamp(1439,165,1024,140); aspect-ratio: 1; background: no-repeat center/contain;
         &-a {background-image: url(../images/edu-ico-a.webp);}
         &-c {background-image: url(../images/edu-ico-c.webp);}
         &-e {background-image: url(../images/edu-ico-e.webp);}
@@ -363,37 +355,38 @@ body {
         &.is-3d {
           background-image: none; filter: saturate(150%);
         }
-        @include mq(767) {width: 76px;}
+        @include mq(1023) {max-width: vw-clamp(1023,140,360,90);}
       }
 
       strong {
         color: var(--color-title);
-        font-size: 36px;
+        font-size: 40px;
         font-weight: 400;
         line-height: 1.2;
         &::first-letter {color: var(--color-point); font-weight: 700;}
-        @include mq(1439) { font-size: vw-clamp(1439, 36, 768, 28); }
-        @include mq(767) { font-size: 28px; }
+        @include mq(1439) { font-size: vw-clamp(1439, 40, 1024, 30); }
+        @include mq(1023) { font-size: vw-clamp(1023, 34, 360, 28); }
       }
     }
 
     .subtit {
-      margin-top: 5px;
+      margin-top: 7px;
       color: var(--color-navy);
       font-family: var(--font-family-titillium);
-      font-size: 24px;
+      font-size: 27px;
       font-weight: 700;
       line-height: 1.2;
-      @include mq(767) { font-size: 20px; }
+      @include mq(767) { font-size: 23px; }
     }
 
     .desc {
-      margin-top: 15px; color: var(--color-ink); font-size: 22px; font-weight: 500; line-height: 1.45; letter-spacing: -0.04em;
-      @include mq(1439) { font-size: vw-clamp(1439, 22, 768, 18); }
+      margin-top: 17px; color: var(--color-ink); font-size: 24px; font-weight: 500; line-height: 1.45; letter-spacing: -0.04em;
+      @include mq(1439) { font-size: vw-clamp(1439, 24, 1024, 20); }
       @include mq(1023,to,544) {
         br {display: none;}
       }
-      @include mq(767) { font-size: 16px; }
+      @include mq(1023) {margin-top: 12px;}
+      @include mq(767) { font-size: 18px; }
     }
   }
 
@@ -421,12 +414,7 @@ body {
     p { position: relative; }
 
     strong {
-      display: block;
-      font-family: var(--font-family-paperlogy);
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1.5;
-      letter-spacing: -0.01em;
+      display: block; font-family: var(--font-family-paperlogy); font-size: 32px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em;
       @include mq(1439) { font-size: vw-clamp(1439, 32, 768, 24); }
       @include mq(767) { font-size: 22px; }
     }
