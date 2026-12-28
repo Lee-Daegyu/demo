@@ -1075,7 +1075,7 @@ body {
   height: 100%;
 }
 .main-feature .sec-tit {
-  font-size: calc(var(--sec-title-size) * 1.4);
+  font-size: calc(var(--sec-title-size) * 1.36);
 }
 .main-feature .sec-desc {
   font-size: calc(var(--sec-desc-size) * 1.2);
