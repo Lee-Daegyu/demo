@@ -1050,7 +1050,7 @@ body {
 }
 .main-feature .sec-content {
   position: relative;
-  padding-top: calc(0.85 * var(--sec-padding-block));
+  padding-top: calc(0.7 * var(--sec-padding-block));
 }
 .main-feature .sec-bg {
   position: absolute;

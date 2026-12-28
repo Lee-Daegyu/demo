@@ -307,7 +307,7 @@ body {
 
   .sec-content {
     position: relative;
-    padding-top: calc(.85 * var(--sec-padding-block));
+    padding-top: calc(.7 * var(--sec-padding-block));
   }
   .sec-bg {
     position: absolute; overflow: hidden; inset: -8% 0 0; z-index: -5; pointer-events: none;
