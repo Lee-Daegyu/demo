@@ -254,7 +254,7 @@ const WAVE = {
 };
 
 // 스크롤 연동 자리. lineTime이 숫자면 그 초로 파형을 고정하고, null이면 시간을 쌓아 무한 반복한다.
-// spin: 글자 Y 회전(라디안). 글자마다의 시작 위상은 루프가 더한다.
+// spin: 글자 Y 회전(라디안). 세 글자가 같은 각도로 같이 돈다.
 const motion = {
   lineTime: null,
   spin: null,
@@ -412,6 +412,8 @@ function createLines(THREE) {
 
 const FONT_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json';
 const TURN_MS = 12000;
+// 0이 정면이다. 옆면이 살짝 보이게 조금만 틀어 둔다.
+const LETTER_YAW = 0.32;
 const LETTER = {
   A: { color: 0x2a90f0, scale: 1 },
   C: { color: 0x3fc6ff, scale: 1.05 },
@@ -650,8 +652,8 @@ async function mountScene() {
     if (letters.length) {
       if (motion.spin == null) spinClock += (Math.PI * 2) * (dt / TURN_MS);
       else spinClock = motion.spin;
-      letters.forEach((entry, index) => {
-        entry.mesh.rotation.y = Math.PI / 2 + index * ((Math.PI * 2) / 3) + spinClock;
+      letters.forEach((entry) => {
+        entry.mesh.rotation.y = LETTER_YAW + spinClock;
       });
     }
 
@@ -670,7 +672,7 @@ async function mountScene() {
   }
 
   function mountLetters(font) {
-    hosts.forEach((host, index) => {
+    hosts.forEach((host) => {
       const letterRenderer = new THREE.WebGLRenderer({
         alpha: true,
         antialias: true,
@@ -709,7 +711,7 @@ async function mountScene() {
       scene.add(rim);
 
       const mesh = new THREE.Mesh(geometry, makeMaterial(THREE, setting.color));
-      mesh.rotation.y = Math.PI / 2 + index * ((Math.PI * 2) / 3);
+      mesh.rotation.y = LETTER_YAW;
       scene.add(mesh);
 
       const dist = 1 / (0.78 * 2 * Math.tan((camera.fov * Math.PI) / 360));
