@@ -200,6 +200,13 @@ main {
   padding-left: 1.4em;
   background: var(--ico) no-repeat right/1.2em;
 }
+.type-5 .depth3-btn[target=_blank] span::after {
+  content: "﻿";
+  padding-left: 2.4em;
+  background: currentColor;
+  -webkit-mask: var(--ico) no-repeat right/1.2em, linear-gradient(transparent, transparent);
+          mask: var(--ico) no-repeat right/1.2em, linear-gradient(transparent, transparent);
+}
 
 .resize-bar {
   display: flex;
