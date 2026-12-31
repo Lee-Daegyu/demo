@@ -51,6 +51,22 @@ main {padding: 100px 20px; line-height: 1.25;}
       }
     }
   }
+  .type-6 & {
+    &[target=_blank] span {
+      &::after {
+        content: '\FEFF'; padding-left: 2.4em; background: currentColor; mask: var(--ico) no-repeat right/1.2em,
+        linear-gradient(#0000, #0000);
+      }
+    }
+  }
+  .type-7 & {
+    &[target=_blank] span {
+      &::after {
+        content: '\FEFF'; padding-left: 2.4em; background: currentColor; mask: var(--ico) no-repeat right/1.2em,
+        linear-gradient(#0000);
+      }
+    }
+  }
 }
 .resize-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; min-height: 32px;

@@ -207,6 +207,20 @@ main {
   -webkit-mask: var(--ico) no-repeat right/1.2em, linear-gradient(transparent, transparent);
           mask: var(--ico) no-repeat right/1.2em, linear-gradient(transparent, transparent);
 }
+.type-6 .depth3-btn[target=_blank] span::after {
+  content: "﻿";
+  padding-left: 2.4em;
+  background: currentColor;
+  -webkit-mask: var(--ico) no-repeat right/1.2em, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+          mask: var(--ico) no-repeat right/1.2em, linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+}
+.type-7 .depth3-btn[target=_blank] span::after {
+  content: "﻿";
+  padding-left: 2.4em;
+  background: currentColor;
+  -webkit-mask: var(--ico) no-repeat right/1.2em, linear-gradient(rgba(0, 0, 0, 0));
+          mask: var(--ico) no-repeat right/1.2em, linear-gradient(rgba(0, 0, 0, 0));
+}
 
 .resize-bar {
   display: flex;
