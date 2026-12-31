@@ -29,6 +29,20 @@ main {padding: 100px 20px; line-height: 1.25;}
       }
     }
   }
+  .type-3 & {
+    &[target=_blank] span {
+      &::after {
+        content: '\FEFF'; padding-left: 1.4em; background: currentColor; mask: var(--ico) no-repeat right/1.2em;
+      }
+    }
+  }
+  .type-4 & {
+    &[target=_blank] span {
+      &::after {
+        content: '\FEFF'; padding-left: 1.4em; background: var(--ico) no-repeat right/1.2em;
+      }
+    }
+  }
 }
 .resize-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; min-height: 32px;

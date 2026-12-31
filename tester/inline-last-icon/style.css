@@ -188,6 +188,18 @@ main {
   -webkit-mask: var(--ico) no-repeat right/contain;
           mask: var(--ico) no-repeat right/contain;
 }
+.type-3 .depth3-btn[target=_blank] span::after {
+  content: "﻿";
+  padding-left: 1.4em;
+  background: currentColor;
+  -webkit-mask: var(--ico) no-repeat right/1.2em;
+          mask: var(--ico) no-repeat right/1.2em;
+}
+.type-4 .depth3-btn[target=_blank] span::after {
+  content: "﻿";
+  padding-left: 1.4em;
+  background: var(--ico) no-repeat right/1.2em;
+}
 
 .resize-bar {
   display: flex;
