@@ -1,0 +1,50 @@
+@charset "utf-8";
+@use "../../css/common.css" as *;
+@use "../../css/abstracts" as *;
+:root {
+  --ico: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.08203 4.1665H4.16536C3.94435 4.1665 3.73239 4.2543 3.57611 4.41058C3.41983 4.56686 3.33203 4.77882 3.33203 4.99984V15.8332C3.33203 16.0542 3.41983 16.2661 3.57611 16.4224C3.73239 16.5787 3.94435 16.6665 4.16536 16.6665H14.9987C15.2197 16.6665 15.4317 16.5787 15.588 16.4224C15.7442 16.2661 15.832 16.0542 15.832 15.8332V12.9165M15.832 8.74984V4.1665H11.2487M15.832 4.1665L13.332 6.6665L11.9258 8.07275M10.4154 9.58317L9.58203 10.4165' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke='%232A2C31'/%3E%3C/svg%3E%0A");
+}
+main {padding: 100px 20px; line-height: 1.25;}
+.resize-wrap {width: 400px; max-width: 100%; margin-bottom: 80px;}
+.depth3-ul {
+  width: 100%; border: 2px solid #DDD; max-width: 100%;
+  > li {border-top: 1px solid #EEE;}
+}
+.depth3-btn {
+  padding: 10px;
+  span {background: #EEE;}
+  .type-1 & {
+    &[target=_blank] span {
+      &::after {
+        content: '\2060'; padding-left: 1.4em; background: currentColor; mask: var(--ico) no-repeat right/1.2em;
+      }
+    }
+  }
+  .type-2 & {
+    display: flex;
+    &[target=_blank] span {
+      padding-right: 1.2em; flex-grow: 1;
+      &::after {
+        content: ''; display: inline-block; vertical-align: middle; width: 1em; position: relative; left: .2em; aspect-ratio: 1; margin-right: -1.2em; background: currentColor; mask: var(--ico) no-repeat right/contain;
+      }
+    }
+  }
+}
+.resize-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; min-height: 32px;
+  .resize-size {font-size: 13px; line-height: 1.2; color: #555; font-variant-numeric: tabular-nums;}
+}
+.resize-controller {
+  width: 32px; min-width: 32px; min-height: 32px; flex-shrink: 0; cursor: ew-resize; touch-action: pan-y;
+  -webkit-user-select: none; user-select: none; border: 1px solid #CCC; background:
+    linear-gradient(135deg, transparent 46%, #888 46%, #888 54%, transparent 54%) 8px 8px / 10px 10px no-repeat,
+    linear-gradient(135deg, transparent 46%, #888 46%, #888 54%, transparent 54%) 14px 14px / 10px 10px no-repeat,
+    #F5F5F5;
+  @include mq(touch) {
+    min-height: 44px;
+  }
+
+  &:hover {background-color: #EEE; border-color: #AAA;}
+  &.is-dragging {background-color: #E4E4E4; border-color: #888;}
+  &:focus-visible {outline: 2px solid CanvasText; outline-offset: 2px;}
+}
